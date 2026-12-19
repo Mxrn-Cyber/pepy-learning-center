@@ -1,0 +1,87 @@
+/* Design tokens. White page, green grid lines and titles, mono labels: the colors of the PEPY logo. */
+:root {
+  --f-body: "Kantumruy Pro Variable", "Kantumruy Pro", "Khmer OS", "Noto Sans Khmer", system-ui, sans-serif; /* paragraphs */
+  --f-mono: "Roboto Mono", "Kantumruy Pro Variable", "Kantumruy Pro", "Khmer OS", ui-monospace, monospace; /* labels, menu, buttons */
+  --f-display: "Tektur", "Kantumruy Pro Variable", "Roboto Mono", sans-serif;
+  --f-khmer: "Kantumruy Pro Variable", "Kantumruy Pro", "Khmer OS", "Noto Sans Khmer", sans-serif;
+
+  --pepy: #128a44;        /* PEPY green: giant title, squares, bars, lines of emphasis */
+  --pepy-bright: #23a455;
+  --pepy-soft: #e3f2e8;
+  --accent: #0b5e2e;      /* darker green for links and small text */
+  --title: #128a44;       /* titles and big numbers */
+  --solid: #0f7a3b;       /* filled things: buttons, the number tile, selected tabs */
+  --solid-hover: #0b5e2e;
+  --on-solid: #ffffff;
+
+  --page: #ffffff;
+  --surface: #f3f9f5;     /* soft green cells */
+  --surface-2: #e8f3ec;
+  --ink: #12301f;         /* body text: very dark green */
+  --soft: #4a6354;
+  --line: #a8d3b9;        /* grid lines */
+  --rule: #d6eadd;        /* lighter lines inside cells */
+  --rule-strong: var(--line);
+
+  --note-bg: #fbf5df;
+  --note-line: #dcc67c;
+  --note-text: #5f4a0c;
+  --focus: #b77e00;
+
+  /* One color for each course. */
+  --c-english: #6a45c2;
+  --c-ict: #0f7285;
+  --c-ye: #b84e0b;
+
+  /* The four ICT themes. */
+  --th-basics: #128a44;
+  --th-office: #2f5fd0;
+  --th-media: #b84e0b;
+  --th-safe: #7445c7;
+
+  --gutter: clamp(10px, 2.6vw, 40px);  /* space outside the page frame */
+  --pad: clamp(14px, 2vw, 28px);       /* space inside a cell */
+  --cut: 12px;                         /* size of the cut corner on buttons */
+}
+
+:root[data-theme="dark"] {
+  --pepy: #2fb866;
+  --pepy-bright: #3dd17f;
+  --pepy-soft: #143222;
+  --accent: #6fe0a2;
+  --title: #3dd17f;
+  --solid: #3dd17f;
+  --solid-hover: #6fe0a2;
+  --on-solid: #06140c;
+
+  --page: #0a140e;
+  --surface: #0f1c14;
+  --surface-2: #14251a;
+  --ink: #e9f3ec;
+  --soft: #9db5a6;
+  --line: #24452f;
+  --rule: #183022;
+
+  --note-bg: #2a2412;
+  --note-line: #5b4a1a;
+  --note-text: #f0d98c;
+  --focus: #ffd24a;
+
+  --c-english: #b794ff;
+  --c-ict: #5cc8d8;
+  --c-ye: #ff9a62;
+
+  --th-basics: #3dd17f;
+  --th-office: #7aa7ff;
+  --th-media: #ff9a62;
+  --th-safe: #b794ff;
+}
+
+/* On Khmer pages the mono font gives only its letters, not its wide space,
+   so Khmer labels are not spread out. */
+:root[lang="km"] { --f-mono: "Roboto Mono Text", "Kantumruy Pro Variable", "Kantumruy Pro", "Khmer OS", sans-serif; }
+
+.c-english { --course: var(--c-english); }
+.c-ict { --course: var(--c-ict); }
+.c-ye { --course: var(--c-ye); }
+.c-program { --course: var(--pepy-bright); }

@@ -1,0 +1,112 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-theme="dark"] { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+/* Khmer letters are taller, so Khmer pages get a little more room. */
+:root[lang="km"] body { line-height: 1.85; }
+
+/* Short labels use the mono font. Paragraphs use the normal text font, which is easier to read. */
+.btn, .tag, .site-nav > a, .brand-text small, .lang-switch button[lang="en"], .footer-source,
+.ed-label, .ed-link, .ed-when, .ed-mast-row, .ed-mast-notes, .ed-stat dt, .ed-stat-unit, .ed-stat-sub,
+.tile-label, .tile-nav span, .strip small, .ed-tabs button, .ed-filters button, .ed-more,
+.ed-facts dt, .ed-goal-courses dt, .ed-unit-cols dt, .ed-table thead th, .ed-photo-tag,
+.ed-tree-root, .ed-impact-target, .lightbox-info {
+  font-family: var(--f-mono);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent); text-underline-offset: 3px; }
+i { font-style: normal; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* The page frame: a centered column with a line down each side. */
+.wrap {
+  width: min(1360px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  border-inline: 1px solid var(--line);
+}
+
+/* Four faint column lines run behind the page, like graph paper. */
+main.wrap {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: 25% 100%;
+  background-position: -1px 0;
+}
+
+.screen { padding-bottom: clamp(40px, 7vh, 80px); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  padding: 8px 14px; background: var(--solid); color: var(--on-solid); text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* Button with two cut corners */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 46px; padding: 10px 26px; border: 0;
+  background: var(--solid); color: var(--on-solid);
+  font-size: 0.86rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: background 0.2s ease;
+}
+.btn:hover { background: var(--solid-hover); }
+/* Second button: a line instead of a filled shape */
+.btn-line { clip-path: none; border: 1px solid var(--solid); background: none; color: var(--accent); }
+.btn-line:hover { background: var(--solid); color: var(--on-solid); }
+:root[lang="km"] .btn { letter-spacing: 0; font-size: 0.95rem; }
+
+/* Small labels */
+.tag {
+  display: inline-block; padding: 0 8px; border: 1px solid var(--line);
+  font-size: 0.7rem; line-height: 1.7; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--soft); white-space: nowrap; vertical-align: middle;
+}
+:root[lang="km"] .tag { font-size: 0.78rem; letter-spacing: 0; }
+.tag-test { border-color: var(--pepy); color: var(--accent); background: var(--pepy-soft); }
+.tag-confirm { border-color: var(--note-line); color: var(--note-text); background: var(--note-bg); }
+.tag-now { margin-left: 8px; border-color: var(--solid); background: var(--solid); color: var(--on-solid); }
+
+.chip { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.chip i { width: 9px; height: 9px; background: var(--course); }
+.chip:hover { text-decoration: underline; }
+
+.arrow { display: inline-block; transition: transform 0.2s ease; }
+a:hover .arrow { transform: translateX(4px); }
+
+/* Content fades in as it scrolls into view */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  main.wrap { background-size: 50% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .arrow, .btn { transition: none; }
+}
