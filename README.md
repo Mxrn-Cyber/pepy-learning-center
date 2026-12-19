@@ -31,6 +31,21 @@ npx wrangler deploy   # Cloudflare Workers, uses wrangler.jsonc
 `wrangler.jsonc` sends every unknown path to `index.html`, so links such as
 `/courses/ict` work after a refresh.
 
+### Automatic deploy (GitHub to Cloudflare)
+
+`.github/workflows/deploy.yml` builds the site on every push and pull request.
+A push to `main` also deploys it to Cloudflare Workers.
+
+It needs two secrets in the GitHub repository
+(Settings > Secrets and variables > Actions > New repository secret):
+
+| Secret | Where to get it |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard > Account API tokens > Create token > "Edit Cloudflare Workers" template |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard > Workers & Pages > Account ID |
+
+Watch each run in the repository's Actions tab. "Run workflow" there starts a deploy by hand.
+
 For a host that cannot do that (for example GitHub Pages), build with hash
 links (`/#/courses/ict`) instead:
 
